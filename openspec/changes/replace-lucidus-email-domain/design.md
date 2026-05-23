@@ -1,11 +1,11 @@
 ## Context
 
-The contact email domain `@lucidusapp.com.br` is displayed in 4 static pages (Contact, About, Terms of Service, Privacy Policy). These are hardcoded strings in React TSX components. No backend or API changes are involved.
+The contact email domain `@lucidus.com.br` is displayed in 4 static pages (Contact, About, Terms of Service, Privacy Policy). These are hardcoded strings in React TSX components. No backend or API changes are involved.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Update all occurrences of `contato@lucidusapp.com.br` to `contato@lucidusapp.com.br`
+- Update all occurrences of `contato@lucidus.com.br` to `contato@lucidusapp.com.br`
 - Ensure consistency across all public-facing pages
 
 **Non-Goals:**
