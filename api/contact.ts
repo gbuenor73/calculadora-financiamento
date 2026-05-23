@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     }
 
     await resend.emails.send({
-      from: 'Lucidus <onboarding@resend.dev>',
+      from: 'Lucidus <contato@lucidusapp.com.br>',
       to: 'contato@lucidusapp.com.br',
       subject: `[Contato Lucidus] ${subject}`,
       replyTo: email,
