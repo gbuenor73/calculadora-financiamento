@@ -17,3 +17,4 @@
 - [x] 3.1 Run `npm run build` to ensure no compilation errors
 - [ ] 3.2 Test routes locally: `npm run dev` then visit `localhost:5173/guia-financiamento`, `/guia-amortizacao`, `/privacidade`
 - [ ] 3.3 Push to GitHub and confirm Vercel deploy succeeds with new URLs
+
