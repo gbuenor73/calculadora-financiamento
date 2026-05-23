@@ -114,12 +114,12 @@ export const AmortizationGuide: React.FC = () => {
                             <p className="mt-1">Comece com um valor pequeno e aumente gradualmente conforme sua renda cresce. Comprometa-se a direcionar pelo menos metade de qualquer aumento de renda para amortização.</p>
                         </li>
                         <li>
-                            <strong>Estratégia de Grandes Aportes</strong>
+                            <strong>Amortizações em Massa</strong>
                             <p className="mt-1">Em vez de amortizações mensais, reserve os grandes recebimentos (13º, PLR, FGTS) para fazer amortizações significativas 2 a 4 vezes por ano.</p>
                         </li>
                         <li>
                             <strong>Estratégia Híbrida</strong>
-                            <p className="mt-1">Combine amortizações mensais pequenas com aportes maiores em datas especiais. É a estratégia que gera os melhores resultados para a maioria das famílias.</p>
+                            <p className="mt-1">Combine amortizações mensais pequenas com amortizações maiores em datas especiais (como 13º ou bônus). É a estratégia que gera os melhores resultados para a maioria das famílias.</p>
                         </li>
                     </ol>
                 </section>

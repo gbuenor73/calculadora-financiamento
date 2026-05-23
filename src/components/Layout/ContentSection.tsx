@@ -71,7 +71,7 @@ export const ContentSection: React.FC = () => {
 
                 <div>
                     <h2 className="text-lg font-bold text-slate-800 dark:text-slate-200 mb-3">Por que simular seu financiamento?</h2>
-                    <p className="text-sm leading-relaxed">Um financiamento imobiliário é geralmente o maior compromisso financeiro da vida de uma pessoa. Com prazos que podem chegar a 35 anos e custos totais que frequentemente ultrapassam o dobro do valor original do imóvel, entender cada detalhe do seu financiamento pode significar uma economia de centenas de milhares de reais. A simulação permite que você tome decisões informadas sobre entrada, prazo, sistema de amortização e aportes extras.</p>
+                    <p className="text-sm leading-relaxed">Um financiamento imobiliário é geralmente o maior compromisso financeiro da vida de uma pessoa. Com prazos que podem chegar a 35 anos e custos totais que frequentemente ultrapassam o dobro do valor original do imóvel, entender cada detalhe do seu financiamento pode significar uma economia de centenas de milhares de reais. A simulação permite que você tome decisões informadas sobre entrada, prazo, sistema de amortização e amortizações extras.</p>
                 </div>
 
                 <div>

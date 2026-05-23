@@ -19,8 +19,8 @@ describe('AmortizationSidebar', () => {
 
     it('should render empty state when no amortizations', () => {
         render(<AmortizationSidebar {...defaultProps} />);
-        expect(screen.getByText(/Adicione aportes extras/i)).toBeInTheDocument();
-        const addButton = screen.getByRole('button', { name: /Adicionar Aporte/i });
+        expect(screen.getByText(/Adicione amortizações extras/i)).toBeInTheDocument();
+        const addButton = screen.getByRole('button', { name: /Adicionar Amortização/i });
         fireEvent.click(addButton);
         expect(mockOnAdd).toHaveBeenCalled();
     });
@@ -38,7 +38,7 @@ describe('AmortizationSidebar', () => {
             { id: '1', amount: 1000, frequency: 'monthly', startMonth: 1 }
         ];
         render(<AmortizationSidebar {...defaultProps} amortizations={amortizations} />);
-        const removeButton = screen.getByLabelText('Remover aporte');
+        const removeButton = screen.getByLabelText('Remover amortização');
         fireEvent.click(removeButton);
         expect(mockOnRemove).toHaveBeenCalledWith('1');
     });
@@ -48,7 +48,7 @@ describe('AmortizationSidebar', () => {
             { id: '1', amount: 1000, frequency: 'monthly', startMonth: 1 }
         ];
         render(<AmortizationSidebar {...defaultProps} amortizations={amortizations} />);
-        const input = screen.getByDisplayValue('1.000,00');
+        const input = screen.getByLabelText(/Valor da Amortização/i);
         fireEvent.change(input, { target: { value: '200000' } }); // R$ 2.000,00
         expect(mockOnUpdate).toHaveBeenCalledWith('1', { amount: 2000 });
     });
