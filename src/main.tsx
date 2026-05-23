@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import App from './App';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { TermsOfService } from './pages/TermsOfService';
@@ -19,7 +19,7 @@ if (!rootElement) {
 
 ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
-    <HashRouter>
+    <BrowserRouter>
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/privacidade" element={<PageLayout><PrivacyPolicy /></PageLayout>} />
@@ -29,6 +29,6 @@ ReactDOM.createRoot(rootElement).render(
         <Route path="/guia-financiamento" element={<PageLayout><FinancingGuide /></PageLayout>} />
         <Route path="/guia-amortizacao" element={<PageLayout><AmortizationGuide /></PageLayout>} />
       </Routes>
-    </HashRouter>
+    </BrowserRouter>
   </React.StrictMode>
 );
