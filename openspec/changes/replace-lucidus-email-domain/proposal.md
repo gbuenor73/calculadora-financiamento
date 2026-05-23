@@ -1,10 +1,10 @@
 ## Why
 
-The company email domain has changed from `@lucidus.com.br` to `@lucidusapp.com.br`. All public-facing references to the old domain need to be updated to reflect the new domain.
+The company email domain has changed from `@lucidusapp.com.br` to `@lucidusapp.com.br`. All public-facing references to the old domain need to be updated to reflect the new domain.
 
 ## What Changes
 
-- Replace all occurrences of `contato@lucidus.com.br` with `contato@lucidusapp.com.br` across the codebase
+- Replace all occurrences of `contato@lucidusapp.com.br` with `contato@lucidusapp.com.br` across the codebase
 - Affects static contact information displayed on the Contact, About, Terms of Service, and Privacy Policy pages
 
 ## Capabilities
