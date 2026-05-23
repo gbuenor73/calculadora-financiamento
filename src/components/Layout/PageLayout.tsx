@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@/hooks/useTheme';
+import { AdBanner } from '@/components/ui/AdBanner';
 import { CookieConsent } from '@/components/ui/CookieConsent';
 
 interface PageLayoutProps {
@@ -62,6 +63,9 @@ export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
 
             <main>
                 {children}
+                <div className="max-w-3xl mx-auto px-4 py-8">
+                    <AdBanner slot="" client="ca-pub-4203013113910059" />
+                </div>
             </main>
 
             {/* Simplified Footer for content pages */}

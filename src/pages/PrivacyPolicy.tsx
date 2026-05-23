@@ -113,7 +113,7 @@ export const PrivacyPolicy: React.FC = () => {
                     <h2 className="text-xl font-bold text-slate-800 dark:text-slate-200 mt-8 mb-3">11. Contato</h2>
                     <p>Se você tiver dúvidas sobre esta Política de Privacidade ou sobre o tratamento de seus dados, entre em contato conosco:</p>
                     <ul className="list-disc pl-6 space-y-1">
-                        <li><strong>E-mail:</strong> contato@lucidus.com.br</li>
+                        <li><strong>E-mail:</strong> contato@lucidusapp.com.br</li>
                         <li><strong>Página de contato:</strong> <Link to="/contato" className="text-blue-600 dark:text-blue-400 hover:underline">Fale Conosco</Link></li>
                     </ul>
                 </section>

@@ -32,7 +32,7 @@ export const Contact: React.FC = () => {
                         </svg>
                     </div>
                     <h3 className="font-bold text-sm text-slate-800 dark:text-slate-200 mb-1">E-mail</h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">contato@lucidus.com.br</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">contato@lucidusapp.com.br</p>
                 </div>
 
                 <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-center">

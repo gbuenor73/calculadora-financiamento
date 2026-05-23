@@ -152,7 +152,7 @@ export const EvolutionProjection: React.FC<EvolutionProjectionProps> = ({
                             <div className="mt-6 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-6">
                                 <div className="flex items-center gap-2">
                                     <div className="w-3 h-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-sm" />
-                                    <span className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Custo Sem Aportes</span>
+                                    <span className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Sem Amortizações Extras</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <div className="w-3 h-3 bg-red-500 rounded-sm" />

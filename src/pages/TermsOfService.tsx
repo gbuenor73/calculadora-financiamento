@@ -104,7 +104,7 @@ export const TermsOfService: React.FC = () => {
                     <h2 className="text-xl font-bold text-slate-800 dark:text-slate-200 mt-8 mb-3">12. Contato</h2>
                     <p>Para dúvidas ou esclarecimentos sobre estes Termos de Uso, entre em contato conosco:</p>
                     <ul className="list-disc pl-6 space-y-1">
-                        <li><strong>E-mail:</strong> contato@lucidus.com.br</li>
+                        <li><strong>E-mail:</strong> contato@lucidusapp.com.br</li>
                         <li><strong>Página de contato:</strong> <Link to="/contato" className="text-blue-600 dark:text-blue-400 hover:underline">Fale Conosco</Link></li>
                     </ul>
                 </section>
