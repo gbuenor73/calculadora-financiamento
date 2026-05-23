@@ -64,7 +64,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
             <main>
                 {children}
                 <div className="max-w-3xl mx-auto px-4 py-8">
-                    <AdBanner slot="" client="ca-pub-4203013113910059" />
+                    <AdBanner slot="5788867540" client="ca-pub-4203013113910059" />
                 </div>
             </main>
 
