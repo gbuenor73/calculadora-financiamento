@@ -4,11 +4,32 @@ import { Link } from 'react-router-dom';
 export const Contact: React.FC = () => {
     const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
     const [submitted, setSubmitted] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        // In production, this would send the form data to a backend
-        setSubmitted(true);
+        setLoading(true);
+        setError('');
+
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData),
+            });
+
+            if (!res.ok) {
+                const data = await res.json();
+                throw new Error(data.error || 'Erro ao enviar mensagem');
+            }
+
+            setSubmitted(true);
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Erro ao enviar mensagem. Tente novamente.');
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -125,11 +146,24 @@ export const Contact: React.FC = () => {
                             placeholder="Descreva sua mensagem com detalhes..."
                         />
                     </div>
+                    {error && (
+                        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-400">
+                            {error}
+                        </div>
+                    )}
                     <button
                         type="submit"
-                        className="w-full bg-slate-950 dark:bg-blue-600 text-white px-6 py-3 rounded-xl font-bold text-sm hover:bg-slate-800 dark:hover:bg-blue-500 transition-all hover:shadow-lg active:scale-[0.98]"
+                        disabled={loading}
+                        className="w-full bg-slate-950 dark:bg-blue-600 text-white px-6 py-3 rounded-xl font-bold text-sm hover:bg-slate-800 dark:hover:bg-blue-500 transition-all hover:shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                        Enviar Mensagem
+                        {loading ? (
+                            <span className="flex items-center justify-center gap-2">
+                                <div className="animate-spin h-4 w-4 border-2 border-white/30 border-t-white rounded-full" />
+                                Enviando...
+                            </span>
+                        ) : (
+                            'Enviar Mensagem'
+                        )}
                     </button>
                 </form>
             )}
