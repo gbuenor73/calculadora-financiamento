@@ -15,6 +15,7 @@ declare global {
 
 export const AdBanner: React.FC<AdBannerProps> = ({ slot, client = 'ca-pub-4203013113910059', className = '', label = 'Publicidade' }) => {
     const insRef = useRef<HTMLModElement>(null);
+    const pushedRef = useRef(false);
     const [accepted, setAccepted] = useState(() => {
         try {
             return localStorage.getItem('lucidus-cookie-consent') === 'accepted';
@@ -37,11 +38,12 @@ export const AdBanner: React.FC<AdBannerProps> = ({ slot, client = 'ca-pub-42030
     }, []);
 
     useEffect(() => {
-        if (accepted && hasAdConfig && insRef.current) {
+        if (accepted && hasAdConfig && insRef.current && !pushedRef.current) {
+            pushedRef.current = true;
             try {
                 (window.adsbygoogle = window.adsbygoogle || []).push({});
-            } catch {
-                // AdSense initialization error
+            } catch (err) {
+                console.warn('[AdBanner] Adsense push failed:', err);
             }
         }
     }, [accepted, hasAdConfig]);
@@ -70,7 +72,7 @@ export const AdBanner: React.FC<AdBannerProps> = ({ slot, client = 'ca-pub-42030
     }
 
     return (
-        <div className={`relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 min-h-[100px] ${className}`}>
+        <div className={`relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 min-h-[100px] ${className}`}>
             <span className="absolute top-2 left-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600 z-10">
                 {label}
             </span>
