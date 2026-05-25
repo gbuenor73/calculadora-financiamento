@@ -1,0 +1,86 @@
+name: auto-pr
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'feature/**'
+      - 'develop'
+  pull_request:
+    branches:
+      - 'main'
+    types: [opened, synchronize]
+
+jobs:
+  create-pr:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create or update PR
+        env:
+          GH_TOKEN: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          SOURCE="${GITHUB_REF#refs/heads/}"
+
+          if [[ "$SOURCE" == develop ]]; then
+            TARGET="main"
+            TITLE="chore: merge develop into main"
+            BODY="PR automatizado: integrando \`develop\` em \`main\`."
+          else
+            TARGET="develop"
+            TITLE="feat: merge $SOURCE into develop"
+            BODY="PR automatizado: integrando \`$SOURCE\` em \`develop\`."
+          fi
+
+          EXISTING=$(gh pr list \
+            --head "$SOURCE" \
+            --base "$TARGET" \
+            --state open \
+            --json number \
+            --jq '.[0].number // empty')
+
+          if [ -n "$EXISTING" ]; then
+            echo "PR #$EXISTING ja existe de $SOURCE para $TARGET, pulando."
+          else
+            gh api "repos/${{ github.repository }}/pulls" \
+              --method POST \
+              -f base="$TARGET" \
+              -f head="$SOURCE" \
+              -f title="$TITLE" \
+              -f body="$BODY"
+          fi
+
+  validate-source:
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - name: Validate PR source is develop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          HEAD="${{ github.head_ref }}"
+          SHA="${{ github.event.pull_request.head.sha }}"
+          REPO="${{ github.repository }}"
+
+          if [ "$HEAD" = "develop" ]; then
+            gh api "repos/$REPO/statuses/$SHA" \
+              --method POST \
+              -f state='success' \
+              -f description='Origem do PR e develop' \
+              -f context='pr-source-check'
+            echo "✓ Origem validada: PR vem de develop."
+          else
+            gh api "repos/$REPO/statuses/$SHA" \
+              --method POST \
+              -f state='failure' \
+              -f description='PRs para main devem vir de develop' \
+              -f context='pr-source-check'
+            echo "::error::PRs para main devem vir da branch 'develop'. Origem: '$HEAD' nao permitida."
+            exit 1
+          fi

@@ -16,11 +16,13 @@ export const CookieConsent: React.FC = () => {
     const handleAccept = () => {
         localStorage.setItem('lucidus-cookie-consent', 'accepted');
         setVisible(false);
+        window.dispatchEvent(new CustomEvent('cookie-consent-changed', { detail: 'accepted' }));
     };
 
     const handleReject = () => {
         localStorage.setItem('lucidus-cookie-consent', 'rejected');
         setVisible(false);
+        window.dispatchEvent(new CustomEvent('cookie-consent-changed', { detail: 'rejected' }));
     };
 
     if (!visible) return null;
