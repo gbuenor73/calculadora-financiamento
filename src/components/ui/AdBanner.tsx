@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface AdBannerProps {
     slot?: string;
@@ -15,9 +15,26 @@ declare global {
 
 export const AdBanner: React.FC<AdBannerProps> = ({ slot, client = 'ca-pub-4203013113910059', className = '', label = 'Publicidade' }) => {
     const insRef = useRef<HTMLModElement>(null);
-    const consent = typeof window !== 'undefined' ? localStorage.getItem('lucidus-cookie-consent') : null;
-    const accepted = consent === 'accepted';
+    const [accepted, setAccepted] = useState(() => {
+        try {
+            return localStorage.getItem('lucidus-cookie-consent') === 'accepted';
+        } catch {
+            return false;
+        }
+    });
     const hasAdConfig = Boolean(slot && client);
+
+    useEffect(() => {
+        const handler = () => {
+            try {
+                setAccepted(localStorage.getItem('lucidus-cookie-consent') === 'accepted');
+            } catch {
+                setAccepted(false);
+            }
+        };
+        window.addEventListener('cookie-consent-changed', handler);
+        return () => window.removeEventListener('cookie-consent-changed', handler);
+    }, []);
 
     useEffect(() => {
         if (accepted && hasAdConfig && insRef.current) {
