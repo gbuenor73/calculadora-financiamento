@@ -1,6 +1,8 @@
 import React from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { useFinancing } from '@/hooks/useFinancing';
 import { useTheme } from '@/hooks/useTheme';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { Header } from '@/components/Layout/Header';
 import { Footer } from '@/components/Layout/Footer';
 import { ParamSidebar } from '@/components/Sidebar/ParamSidebar';
@@ -46,6 +48,7 @@ const App: React.FC = () => {
     }
   }, [loadingAi]);
 
+  const isDesktop = useMediaQuery('(min-width: 768px)');
   const hasExtra = inputs.extraAmortizations.length > 0;
 
   return (
@@ -98,7 +101,7 @@ const App: React.FC = () => {
             onAddAmortization={addAmortization}
           />
 
-          <AdBanner className="hidden md:flex" slot="3184405416" client="ca-pub-4203013113910059" label="Dica Estratégica" />
+          {isDesktop && <AdBanner slot="3184405416" client="ca-pub-4203013113910059" label="Dica Estratégica" />}
 
           <EvolutionProjection
             showYearly={showYearly}
@@ -132,6 +135,7 @@ const App: React.FC = () => {
       />
 
       <CookieConsent />
+      <Analytics />
     </div>
   );
 };
