@@ -1,4 +1,5 @@
 import React from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { useFinancing } from '@/hooks/useFinancing';
 import { useTheme } from '@/hooks/useTheme';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -134,6 +135,7 @@ const App: React.FC = () => {
       />
 
       <CookieConsent />
+      <Analytics />
     </div>
   );
 };
