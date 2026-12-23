@@ -68,7 +68,7 @@ export const ParamSidebar: React.FC<ParamSidebarProps> = ({
                                     onClick={() => onSystemChange(sys as AmortizationSystem)}
                                     className={`py-2 text-[11px] font-black rounded-lg transition-all ${amortizationSystem === sys ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
                                 >
-                                    {sys === 'SAC' ? 'SAC (Crescente)' : 'PRICE (Fixa)'}
+                                    {sys === 'SAC' ? 'SAC (Decrescente)' : 'PRICE (Fixa)'}
                                 </button>
                             ))}
                         </div>
@@ -114,7 +114,7 @@ export const ParamSidebar: React.FC<ParamSidebarProps> = ({
 
                     <div className="flex items-center gap-2 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-blue-700 dark:text-blue-400">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 shrink-0"><path fillRule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .244.304l-.459 2.066A1.75 1.75 0 0 0 10.747 15H11a.75.75 0 0 0 0-1.5h-.253a.25.25 0 0 1-.244-.304l.459-2.066A1.75 1.75 0 0 0 9.253 9H9Z" clipRule="evenodd" /></svg>
-                        <span className="text-[10px] font-bold uppercase tracking-tight leading-none">C.E.T Mensal: {(mRate * 100).toFixed(2)}%</span>
+                        <span className="text-[10px] font-bold uppercase tracking-tight leading-none">Taxa Mensal: {(mRate * 100).toFixed(2)}%</span>
                     </div>
                 </div>
             </Card>
