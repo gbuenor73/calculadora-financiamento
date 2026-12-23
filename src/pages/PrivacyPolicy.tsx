@@ -71,11 +71,11 @@ export const PrivacyPolicy: React.FC = () => {
                     <h2 className={h2}>4. Com quem compartilhamos</h2>
                     <ul className={list}>
                         <li><strong>Vercel:</strong> hospedagem do site e estatísticas de uso.</li>
-                        <li><strong>Resend:</strong> entrega das mensagens do formulário de contato.</li>
+                        <li><strong>Resend, ImprovMX e Google (Gmail):</strong> envio, encaminhamento e armazenamento das mensagens de contato.</li>
                         <li><strong>Google AdSense:</strong> publicidade, somente se você aceitar.</li>
                         <li><strong>Autoridades:</strong> quando a lei ou uma ordem judicial exigir.</li>
                     </ul>
-                    <p>Essas empresas têm sede nos Estados Unidos e podem tratar os dados fora do Brasil.</p>
+                    <p>Essas empresas podem tratar os dados fora do Brasil, inclusive nos Estados Unidos.</p>
                 </section>
 
                 <section>
