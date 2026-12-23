@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTheme } from '@/hooks/useTheme';
 import { AdBanner } from '@/components/ui/AdBanner';
 import { CookieConsent } from '@/components/ui/CookieConsent';
+import { openConsent } from '@/privacy/consent';
 
 interface PageLayoutProps {
     children: React.ReactNode;
@@ -64,7 +65,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
             <main>
                 {children}
                 <div className="max-w-3xl mx-auto px-4 py-8">
-                    <AdBanner slot="5788867540" client="ca-pub-4203013113910059" />
+                    <AdBanner slot="5788867540" />
                 </div>
             </main>
 
@@ -77,6 +78,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
                         <Link to="/privacidade" className="text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Privacidade</Link>
                         <Link to="/termos" className="text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Termos de Uso</Link>
                     </div>
+                    <button type="button" onClick={openConsent} className="text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Preferências de cookies</button>
                     <p className="text-[9px] text-slate-400 dark:text-slate-600 font-bold uppercase tracking-[0.3em] leading-none">Lucidus © 2026 • Ferramenta de Planejamento Financeiro</p>
                 </div>
             </footer>

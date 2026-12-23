@@ -92,15 +92,16 @@ export const Contact: React.FC = () => {
                 <form onSubmit={handleSubmit} className="space-y-5">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
-                            <label htmlFor="contact-name" className="label-text">Nome Completo</label>
+                            <label htmlFor="contact-name" className="label-text">Nome</label>
                             <input
                                 type="text"
                                 id="contact-name"
                                 required
+                                maxLength={120}
                                 value={formData.name}
                                 onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                                 className="input-field"
-                                placeholder="Seu nome completo"
+                                placeholder="Como podemos chamar você"
                             />
                         </div>
                         <div>
@@ -140,6 +141,7 @@ export const Contact: React.FC = () => {
                             id="contact-message"
                             required
                             rows={6}
+                            maxLength={5000}
                             value={formData.message}
                             onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
                             className="input-field resize-none"
@@ -151,6 +153,10 @@ export const Contact: React.FC = () => {
                             {error}
                         </div>
                     )}
+                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Usamos seu nome e e-mail apenas para responder esta mensagem. Não envie CPF, documentos ou dados bancários. Saiba mais na{' '}
+                        <Link to="/privacidade" className="text-blue-600 dark:text-blue-400 hover:underline">Política de Privacidade</Link>.
+                    </p>
                     <button
                         type="submit"
                         disabled={loading}

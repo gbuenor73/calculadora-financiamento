@@ -95,7 +95,7 @@ export const ContentSection: React.FC = () => {
                         </li>
                         <li className="flex items-start gap-2">
                             <span className="text-blue-500 mt-1">•</span>
-                            <span><strong className="text-slate-700 dark:text-slate-300">100% gratuito:</strong> Sem cadastro, sem limitações e sem dados armazenados</span>
+                            <span><strong className="text-slate-700 dark:text-slate-300">100% gratuito:</strong> Sem cadastro, sem limitações, e os valores simulados não saem do seu navegador</span>
                         </li>
                     </ul>
                 </div>

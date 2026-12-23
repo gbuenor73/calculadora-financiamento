@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ADSENSE_CLIENT, CONSENT_CHANGED, getConsent, loadAdSense } from '@/privacy/consent';
 
 interface AdBannerProps {
-    slot?: string;
-    client?: string;
+    slot: string;
     className?: string;
 }
 
@@ -12,42 +12,28 @@ declare global {
     }
 }
 
-export const AdBanner: React.FC<AdBannerProps> = ({ slot, client = 'ca-pub-4203013113910059', className = '' }) => {
-    const insRef = useRef<HTMLModElement>(null);
+export const AdBanner: React.FC<AdBannerProps> = ({ slot, className = '' }) => {
     const pushedRef = useRef(false);
-    const [accepted, setAccepted] = useState(() => {
-        try {
-            return localStorage.getItem('lucidus-cookie-consent') === 'accepted';
-        } catch {
-            return false;
-        }
-    });
-    const hasAdConfig = Boolean(slot && client);
+    const [accepted, setAccepted] = useState(() => getConsent() === 'accepted');
 
     useEffect(() => {
-        const handler = () => {
-            try {
-                setAccepted(localStorage.getItem('lucidus-cookie-consent') === 'accepted');
-            } catch {
-                setAccepted(false);
-            }
-        };
-        window.addEventListener('cookie-consent-changed', handler);
-        return () => window.removeEventListener('cookie-consent-changed', handler);
+        const handler = () => setAccepted(getConsent() === 'accepted');
+        window.addEventListener(CONSENT_CHANGED, handler);
+        return () => window.removeEventListener(CONSENT_CHANGED, handler);
     }, []);
 
     useEffect(() => {
-        if (accepted && hasAdConfig && insRef.current && !pushedRef.current) {
-            pushedRef.current = true;
-            try {
-                (window.adsbygoogle = window.adsbygoogle || []).push({});
-            } catch (err) {
-                console.warn('[AdBanner] Adsense push failed:', err);
-            }
+        if (!accepted || pushedRef.current) return;
+        pushedRef.current = true;
+        loadAdSense();
+        try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (err) {
+            console.warn('[AdBanner] Adsense push failed:', err);
         }
-    }, [accepted, hasAdConfig]);
+    }, [accepted]);
 
-    if (!accepted || !hasAdConfig) return null;
+    if (!accepted) return null;
 
     return (
         <div className={`relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 min-h-[100px] ${className}`}>
@@ -55,10 +41,9 @@ export const AdBanner: React.FC<AdBannerProps> = ({ slot, client = 'ca-pub-42030
                 Anúncios
             </span>
             <ins
-                ref={insRef}
                 className="adsbygoogle"
                 style={{ display: 'block' }}
-                data-ad-client={client}
+                data-ad-client={ADSENSE_CLIENT}
                 data-ad-slot={slot}
                 data-ad-format="auto"
                 data-full-width-responsive="true"

@@ -12,6 +12,7 @@ import { FinancingGuide } from './pages/FinancingGuide';
 import { AmortizationGuide } from './pages/AmortizationGuide';
 import { NotFound } from './pages/NotFound';
 import { PageLayout } from './components/Layout/PageLayout';
+import '@fontsource-variable/inter';
 import './index.css';
 
 const rootElement = document.getElementById('root');

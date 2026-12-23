@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { openConsent } from '@/privacy/consent';
 import { formatCurrency } from '@/utils/formatters';
 
 interface FooterProps {
@@ -50,6 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ optimizedTotalPaid, annualIntere
                         <ul className="space-y-2">
                             <li><Link to="/privacidade" className="text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Política de Privacidade</Link></li>
                             <li><Link to="/termos" className="text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Termos de Uso</Link></li>
+                            <li><button type="button" onClick={openConsent} className="text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Preferências de cookies</button></li>
                         </ul>
                     </div>
 

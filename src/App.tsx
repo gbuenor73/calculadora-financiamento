@@ -88,7 +88,7 @@ const App: React.FC = () => {
             onUpdate={updateAmortization}
           />
 
-          <AdBanner className="mt-4" slot="3162704203" client="ca-pub-4203013113910059" />
+          <AdBanner className="mt-4" slot="3162704203" />
         </aside>
 
         <div className="lg:col-span-8 flex flex-col gap-8">
@@ -100,7 +100,7 @@ const App: React.FC = () => {
             onAddAmortization={addAmortization}
           />
 
-          {isDesktop && <AdBanner slot="3184405416" client="ca-pub-4203013113910059" />}
+          {isDesktop && <AdBanner slot="3184405416" />}
 
           <EvolutionProjection
             showYearly={showYearly}
@@ -120,7 +120,7 @@ const App: React.FC = () => {
             />
           </div>
 
-          <AdBanner className="mt-auto" slot="6740507044" client="ca-pub-4203013113910059" />
+          <AdBanner className="mt-auto" slot="6740507044" />
         </div>
       </main>
 
