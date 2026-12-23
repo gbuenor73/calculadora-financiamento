@@ -33,7 +33,7 @@ export async function analyzeFinancing(inputs: CalculationInputs, results: Calcu
     Resultados da Simulação:
     - Economia total de juros: R$ ${results.interestSavings.toLocaleString('pt-BR')}
     - Prazo reduzido de ${inputs.termInMonths} para ${results.optimizedMonths} meses
-    - Taxa de Juros Anual Real (CET): ${(results.annualInterestRate * 100).toFixed(2)}%
+    - Taxa de Juros Efetiva Anual (sem seguros e tarifas): ${(results.annualInterestRate * 100).toFixed(2)}%
 
     Por favor dê dicas estratégicas de amortização.
     Responda em tom consultivo, amigável e focado em educação financeira, formatado em Markdown.

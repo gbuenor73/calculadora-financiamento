@@ -23,7 +23,7 @@ O projeto foi iniciado originalmente no **Google AI Studio** e hoje evolui atrav
 ### 🛠️ Funcionalidades Principais
 
 1. **Sistemas SAC e PRICE**: Alternância dinâmica com recálculo automático de taxas e parcelas.
-2. **Cálculo de CET Real**: Transparência total no Custo Efetivo Total baseado nos inputs do usuário.
+2. **Taxa de Juros Efetiva**: Taxa anual calculada a partir da parcela ou informada pelo usuário (não inclui seguros, tarifas e TR, portanto não é o CET).
 3. **Plano de Antecipação**: Área dedicada para estruturar o uso de bonificações ou FGTS para quitar o imóvel.
 4. **Resumo de Impacto**: Destaques vibrantes sobre anos de vida recuperados e capital economizado.
 

@@ -19,7 +19,7 @@ export const AmortizationGuide: React.FC = () => {
 
             <div className="prose prose-slate dark:prose-invert max-w-none space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
                 <div className="p-5 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
-                    <p className="text-sm font-medium text-green-800 dark:text-green-300">💡 <strong>Você sabia?</strong> Uma amortização extra de apenas R$ 500/mês em um financiamento de R$ 400.000 pode economizar mais de R$ 150.000 em juros e reduzir o prazo em 15 anos ou mais.</p>
+                    <p className="text-sm font-medium text-green-800 dark:text-green-300">💡 <strong>Você sabia?</strong> Uma amortização extra de apenas R$ 500/mês em um financiamento de R$ 400.000 (SAC, 10% a.a., 360 meses) economiza cerca de R$ 178.000 em juros e reduz o prazo em mais de 9 anos.</p>
                 </div>
 
                 <section>
@@ -43,12 +43,12 @@ export const AmortizationGuide: React.FC = () => {
                     </ol>
 
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 my-4">
-                        <p className="text-sm font-bold mb-2">📊 Exemplo Real:</p>
+                        <p className="text-sm font-bold mb-2">📊 Exemplo:</p>
                         <p className="text-sm">Financiamento de R$ 400.000, taxa de 10% a.a., prazo de 360 meses (SAC):</p>
                         <ul className="text-sm space-y-1 mt-2">
-                            <li>• <strong>Sem amortização extra:</strong> Total de juros = ~R$ 603.000</li>
-                            <li>• <strong>Com R$ 500/mês extra:</strong> Total de juros = ~R$ 380.000</li>
-                            <li>• <strong>Economia:</strong> ~R$ 223.000 + 15 anos a menos de dívida</li>
+                            <li>• <strong>Sem amortização extra:</strong> Total de juros = ~R$ 576.000</li>
+                            <li>• <strong>Com R$ 500/mês extra:</strong> Total de juros = ~R$ 398.000</li>
+                            <li>• <strong>Economia:</strong> ~R$ 178.000 e 9 anos e 3 meses a menos de dívida</li>
                         </ul>
                     </div>
                 </section>
@@ -93,12 +93,13 @@ export const AmortizationGuide: React.FC = () => {
                         <p className="text-sm">Se a <strong>taxa do seu financiamento é maior</strong> que o rendimento líquido dos seus investimentos, <strong>amortize</strong>. Se o rendimento dos investimentos é maior, <strong>invista</strong>.</p>
                     </div>
 
-                    <p>Na prática, para a maioria dos brasileiros com financiamento a taxas entre 8% e 12% ao ano, a amortização extra tende a ser a melhor opção, pois:</p>
+                    <p>Compare sempre com o rendimento <strong>depois do Imposto de Renda</strong>. Com a Selic em 13,75% ao ano (dezembro de 2026), um CDB que rende perto de 100% do CDI entrega cerca de 11,7% líquidos ao ano em prazos acima de 2 anos. Nesse cenário, investir pode superar um financiamento a 9% ou 10%, enquanto amortizar tende a vencer em taxas acima de 12%. Se os juros caírem, a conta muda.</p>
+                    <p>Além da taxa, a amortização tem vantagens próprias:</p>
                     <ul className="list-disc pl-6 space-y-1">
                         <li>A "rentabilidade" da amortização é garantida (você economiza juros certos)</li>
                         <li>Não há risco de mercado</li>
                         <li>Não há incidência de Imposto de Renda sobre a economia</li>
-                        <li>Com a Selic em níveis moderados, poucos investimentos de renda fixa superam a taxa do financiamento após impostos</li>
+                        <li>Em contrapartida, o dinheiro amortizado não pode ser resgatado: mantenha a reserva de emergência investida</li>
                     </ul>
                 </section>
 

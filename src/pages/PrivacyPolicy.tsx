@@ -12,7 +12,7 @@ export const PrivacyPolicy: React.FC = () => {
             </Link>
 
             <h1 className="text-3xl font-black text-slate-900 dark:text-white mb-2">Política de Privacidade</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mb-8">Última atualização: 27 de março de 2026</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-8">Última atualização: 23 de dezembro de 2026</p>
 
             <div className="prose prose-slate dark:prose-invert max-w-none space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
                 <section>
@@ -40,7 +40,7 @@ export const PrivacyPolicy: React.FC = () => {
                     <p>Utilizamos cookies e tecnologias similares para:</p>
                     <ul className="list-disc pl-6 space-y-1">
                         <li><strong>Cookies essenciais:</strong> Necessários para o funcionamento do site (ex: preferência de tema claro/escuro).</li>
-                        <li><strong>Cookies de análise:</strong> Nos ajudam a entender como os visitantes interagem com o site (Google Analytics).</li>
+                        <li><strong>Análise de uso:</strong> Usamos o Vercel Web Analytics, que não utiliza cookies, para medir páginas visitadas e ações na calculadora (como adicionar uma amortização). Os valores que você digita não são enviados.</li>
                         <li><strong>Cookies de publicidade:</strong> Utilizados pelo Google AdSense para exibir anúncios relevantes com base em seus interesses.</li>
                     </ul>
                 </section>

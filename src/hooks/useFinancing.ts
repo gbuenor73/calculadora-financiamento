@@ -1,4 +1,5 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useRef } from 'react';
+import { track } from '@vercel/analytics';
 import {
     CalculationInputs,
     CalculationResults,
@@ -40,6 +41,14 @@ export const useFinancing = () => {
     const [loadingAi, setLoadingAi] = useState(false);
     const [showYearly, setShowYearly] = useState(false);
     const [expandedYears, setExpandedYears] = useState<Set<number>>(new Set());
+
+    // Eventos de uso: nunca enviar os valores digitados (ver Política de Privacidade).
+    const simulationTracked = useRef(false);
+    const trackSimulation = useCallback(() => {
+        if (simulationTracked.current) return;
+        simulationTracked.current = true;
+        track('simulacao_iniciada');
+    }, []);
 
     const toggleYear = useCallback((year: number) => {
         setExpandedYears(prev => {
@@ -165,16 +174,18 @@ export const useFinancing = () => {
     }, [inputs]);
 
     const handleCurrencyChange = useCallback((name: string, value: number) => {
+        trackSimulation();
         setInputs(prev => {
             const next = { ...prev, [name]: value };
             if (name === 'monthlyInstallment') next.lastEdited = 'installment';
             return next;
         });
-    }, []);
+    }, [trackSimulation]);
 
     const handleRateChange = useCallback((value: number) => {
+        trackSimulation();
         setInputs(prev => ({ ...prev, annualInterestRate: value, lastEdited: 'rate' }));
-    }, []);
+    }, [trackSimulation]);
 
     const updateAmortization = useCallback((id: string, updates: Partial<ExtraAmortization>) => {
         setInputs(prev => {
@@ -197,6 +208,7 @@ export const useFinancing = () => {
     }, []);
 
     const addAmortization = useCallback(() => {
+        track('amortizacao_adicionada');
         setInputs(prev => {
             const loanBalance = Math.max(0, prev.propertyValue - prev.downPayment);
             const defaultAmount = Math.min(500, loanBalance);
@@ -221,6 +233,7 @@ export const useFinancing = () => {
 
     const getAiInsight = async () => {
         if (!results.isValid) return;
+        track('insight_solicitado');
         setLoadingAi(true);
         setAiAnalysis(null);
         try {
@@ -234,6 +247,7 @@ export const useFinancing = () => {
     };
 
     const setAmortizationSystem = useCallback((system: AmortizationSystem) => {
+        track('sistema_alterado', { sistema: system });
         setInputs(prev => ({ ...prev, amortizationSystem: system }));
     }, []);
 

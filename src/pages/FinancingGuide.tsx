@@ -33,7 +33,7 @@ export const FinancingGuide: React.FC = () => {
                         <li><strong>Entrada mínima:</strong> Geralmente 20% do valor do imóvel (SFH) ou 10% (com condições especiais)</li>
                         <li><strong>Garantia:</strong> O próprio imóvel serve como garantia (alienação fiduciária)</li>
                         <li><strong>Taxas de juros:</strong> Variam entre 7% e 12% ao ano, dependendo do banco e do perfil do comprador</li>
-                        <li><strong>Limite SFH:</strong> Imóveis de até R$ 1,5 milhão podem usar recursos do FGTS</li>
+                        <li><strong>Limite SFH:</strong> Imóveis de até R$ 2,25 milhões podem usar recursos do FGTS</li>
                     </ul>
                 </section>
 
@@ -46,9 +46,9 @@ export const FinancingGuide: React.FC = () => {
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 my-4">
                         <p className="text-sm font-medium mb-2">Exemplo com SAC:</p>
                         <ul className="text-sm space-y-1">
-                            <li>Financiamento de R$ 300.000 em 360 meses</li>
+                            <li>Financiamento de R$ 300.000 em 360 meses, a 10,5% a.a.</li>
                             <li>Amortização fixa: R$ 833,33/mês</li>
-                            <li>Primeira parcela: ~R$ 3.333 (mais alta)</li>
+                            <li>Primeira parcela: ~R$ 3.339 (mais alta)</li>
                             <li>Última parcela: ~R$ 840 (mais baixa)</li>
                         </ul>
                     </div>
@@ -59,8 +59,8 @@ export const FinancingGuide: React.FC = () => {
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 my-4">
                         <p className="text-sm font-medium mb-2">Exemplo com PRICE:</p>
                         <ul className="text-sm space-y-1">
-                            <li>Financiamento de R$ 300.000 em 360 meses</li>
-                            <li>Parcela fixa: ~R$ 2.700/mês</li>
+                            <li>Financiamento de R$ 300.000 em 360 meses, a 10,5% a.a.</li>
+                            <li>Parcela fixa: ~R$ 2.638/mês</li>
                             <li>Todas as parcelas iguais</li>
                             <li>Total de juros maior que no SAC</li>
                         </ul>
@@ -165,7 +165,7 @@ export const FinancingGuide: React.FC = () => {
                     <h2 className="text-xl font-bold text-slate-800 dark:text-slate-200 mt-8 mb-3">Use a Lucidus para Simular</h2>
                     <p>Agora que você já entende os conceitos fundamentais do financiamento imobiliário, use a <Link to="/" className="text-blue-600 dark:text-blue-400 hover:underline font-semibold">Calculadora Lucidus</Link> para simular seu cenário. Você pode:</p>
                     <ul className="list-disc pl-6 space-y-1">
-                        <li>Comparar SAC e PRICE lado a lado</li>
+                        <li>Alternar entre SAC e PRICE e ver a diferença</li>
                         <li>Visualizar o impacto de diferentes taxas de juros</li>
                         <li>Calcular a economia com amortizações extras</li>
                         <li>Gerar análises estratégicas com IA</li>

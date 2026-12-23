@@ -1,5 +1,4 @@
 import React from 'react';
-import { Analytics } from '@vercel/analytics/react';
 import { useFinancing } from '@/hooks/useFinancing';
 import { useTheme } from '@/hooks/useTheme';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -101,7 +100,7 @@ const App: React.FC = () => {
             onAddAmortization={addAmortization}
           />
 
-          {isDesktop && <AdBanner slot="3184405416" client="ca-pub-4203013113910059" label="Dica Estratégica" />}
+          {isDesktop && <AdBanner slot="3184405416" client="ca-pub-4203013113910059" />}
 
           <EvolutionProjection
             showYearly={showYearly}
@@ -121,7 +120,7 @@ const App: React.FC = () => {
             />
           </div>
 
-          <AdBanner className="mt-auto" slot="6740507044" client="ca-pub-4203013113910059" label="Serviços Parceiros" />
+          <AdBanner className="mt-auto" slot="6740507044" client="ca-pub-4203013113910059" />
         </div>
       </main>
 
@@ -135,7 +134,6 @@ const App: React.FC = () => {
       />
 
       <CookieConsent />
-      <Analytics />
     </div>
   );
 };

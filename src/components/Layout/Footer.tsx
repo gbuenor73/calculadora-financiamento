@@ -19,7 +19,7 @@ export const Footer: React.FC<FooterProps> = ({ optimizedTotalPaid, annualIntere
                         <p className="text-[10px] font-black text-slate-500 group-hover:text-slate-900 dark:group-hover:text-slate-300 transition-colors">R$ {formatCurrency(optimizedTotalPaid)}</p>
                     </div>
                     <div className="text-center">
-                        <p className="text-[8px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-1">Custo Efetivo Total (CET)</p>
+                        <p className="text-[8px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-1">Taxa de Juros Efetiva</p>
                         <p className="text-[10px] font-black text-slate-500 dark:text-slate-400">{(annualInterestRate * 100).toFixed(2)}% a.a.</p>
                     </div>
                     <div className="text-center">
