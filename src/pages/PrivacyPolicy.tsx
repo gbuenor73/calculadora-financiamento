@@ -37,7 +37,7 @@ export const PrivacyPolicy: React.FC = () => {
 
                 <section>
                     <h2 className={h2}>1. Quem é responsável pelos seus dados</h2>
-                    <p>A <strong>Lucidus</strong>, projeto independente responsável pelo site lucidusapp.com.br, é a controladora dos dados descritos aqui. O canal para qualquer assunto de privacidade é <a href="mailto:contato@lucidusapp.com.br" className={link}>contato@lucidusapp.com.br</a>.</p>
+                    <p>O controlador dos dados descritos aqui é <strong>Gabriel B Rodrigues</strong>, responsável pela Lucidus (lucidusapp.com.br), um projeto independente. O canal para qualquer assunto de privacidade é <a href="mailto:contato@lucidusapp.com.br" className={link}>contato@lucidusapp.com.br</a>.</p>
                 </section>
 
                 <section>
