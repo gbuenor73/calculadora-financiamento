@@ -9,7 +9,7 @@ const list = 'list-disc pl-6 space-y-1';
 const TREATMENTS = [
     ['Simulações (valor do imóvel, entrada, taxa, prazo)', 'Calcular o financiamento', 'Só no seu navegador; não chegam até nós', 'Somem ao fechar ou recarregar a página'],
     ['Contato (nome, e-mail e mensagem)', 'Responder você e atender pedidos sobre seus dados', 'Legítimo interesse em responder a quem nos procura; obrigação legal nos pedidos sobre dados', 'Até 12 meses após o último contato'],
-    ['Uso do site (página, origem, país, navegador, tipo de aparelho e ações como "adicionou amortização")', 'Medir audiência e melhorar o site, sem cookies', 'Legítimo interesse', 'O identificador da visita é descartado em 24 horas; ficam apenas estatísticas'],
+    ['Uso do site (página, origem, localização aproximada por país, estado e cidade, navegador, tipo de aparelho e ações como "adicionou amortização")', 'Medir audiência e melhorar o site, sem cookies', 'Legítimo interesse', 'O identificador da visita é descartado em 24 horas; ficam apenas estatísticas'],
     ['Registros técnicos (endereço IP e requisições)', 'Entregar o site e protegê-lo contra abusos', 'Legítimo interesse em segurança', 'Conforme o prazo do provedor de hospedagem'],
     ['Publicidade (cookies, endereço IP e identificadores do Google)', 'Exibir, personalizar e medir anúncios', 'Seu consentimento', 'Conforme os prazos do Google, ou até você apagar os cookies'],
 ];
